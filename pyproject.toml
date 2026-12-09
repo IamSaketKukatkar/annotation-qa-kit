@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "annotation-qa-kit"
+version = "0.1.0"
+description = "Quality control for human annotation and LLM-evaluation labels: gold accuracy, agreement (kappa/alpha), disagreement hotspots, drift and a re-review queue."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Saket Kukatkar" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+keywords = ["annotation", "inter-annotator agreement", "krippendorff", "fleiss", "cohen kappa", "llm evaluation", "data quality", "rlhf"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+annotation-qa = "annotation_qa.cli:main"
+
+[tool.setuptools]
+packages = ["annotation_qa"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
